@@ -13,8 +13,10 @@ function App() {
   const [starRating,setStarRating] = useState(0)
   console.log(movies)
 
+  const API_CODE = API_KEY;
+
   const fetchMovies = async() => {
-    const response  = await fetch("https://api.themoviedb.org/3/movie/popular?api_key=de6807c13d206c1db3e9fdd3b2192033");
+    const response  = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`);
     const data = await response.json();
     setMovies(data.results);
     setMoviesFiltered(data.results);
